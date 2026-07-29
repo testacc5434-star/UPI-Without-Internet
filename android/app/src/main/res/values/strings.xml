@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Payplus</string>
+    <string name="login_title">Offline Digital Payments</string>
+    <string name="login_subtitle">Sign in with your demo VPA</string>
+    <string name="demo_hint">Try alice@demo / 1234</string>
+    <string name="bank_balance_label">Bank balance</string>
+    <string name="wallet_balance_label">Wallet balance</string>
+    <string name="mesh_status_label">Mesh status</string>
+    <string name="recent_transactions">Recent transactions</string>
+    <string name="no_transactions">No transactions yet</string>
+</resources>

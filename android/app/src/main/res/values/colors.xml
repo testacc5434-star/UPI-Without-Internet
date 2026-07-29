@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="payplus_primary">#1e3a5f</color>
+    <color name="payplus_primary_dark">#152a45</color>
+    <color name="payplus_accent">#0ea5e9</color>
+    <color name="payplus_background">#f1f5f9</color>
+    <color name="payplus_surface">#ffffff</color>
+    <color name="payplus_text">#0f172a</color>
+    <color name="payplus_text_secondary">#64748b</color>
+</resources>

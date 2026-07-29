@@ -11,7 +11,7 @@ payplus/
 ├── dashboard/
 │   ├── backend/     Spring Boot API + MongoDB Atlas + serves admin UI
 │   └── frontend/    Angular admin dashboard
-├── android/         Mobile app (Phase 3 — not started)
+├── android/         Mobile app (Java — login, wallet, mesh indicator)
 └── docs/            SRS, PPT generators, architecture notes
 ```
 

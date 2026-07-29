@@ -3,6 +3,10 @@ target/
 node_modules/
 dashboard/backend/target/
 dashboard/frontend/node_modules/
+android/.gradle/
+android/app/build/
+android/local.properties
+android/.idea/
 dashboard/frontend/.angular/
 dashboard/backend/src/main/resources/application-secrets.properties
 *.class
