@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: payplus-backend
+    runtime: java
+    rootDir: dashboard/backend
+    buildCommand: cd ../frontend && npm install && npm run build && cd ../backend && ./mvnw -DskipTests clean package
+    startCommand: java -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATA_MONGODB_URI
+        sync: false

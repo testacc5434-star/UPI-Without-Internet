@@ -1,0 +1,231 @@
+<div class="shell">
+  <div class="loading-bar" *ngIf="loading"></div>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Payplus — Offline Digital Payments</p>
+      <h1>Send money with zero internet</h1>
+      <p class="subtext">
+        Encrypted payments hop phone-to-phone over a Bluetooth-style mesh until a bridge node
+        with 4G uploads them to the backend for settlement.
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="mini-stat">
+        <span class="mini-label">Accounts</span>
+        <strong>{{ accounts.length }}</strong>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-label">Mesh packets</span>
+        <strong>{{ totalPackets }}</strong>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-label">Cache entries</span>
+        <strong>{{ meshState?.idempotencyCacheSize ?? 0 }}</strong>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-label">Encryption</span>
+        <strong>{{ serverKeyReady ? 'Active' : 'Offline' }}</strong>
+      </div>
+    </div>
+  </header>
+
+  <section class="steps-card card">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Interactive demo</p>
+        <h3>Follow these steps in order</h3>
+      </div>
+      <button class="ghost" (click)="refresh(true)" [disabled]="loading">Refresh</button>
+    </div>
+
+    <ol class="step-list">
+      <li [class.active]="currentStep === 1" [class.done]="currentStep > 1">
+        <span class="step-badge">1</span>
+        <div class="step-body">
+          <strong>Compose payment</strong>
+          <p>Simulate the sender phone encrypting a UPI transfer.</p>
+          <div class="form-grid">
+            <label>
+              From
+              <select [(ngModel)]="form.senderVpa">
+                <option *ngFor="let vpa of vpaOptions" [value]="vpa">{{ vpa }}</option>
+              </select>
+            </label>
+            <label>
+              To
+              <select [(ngModel)]="form.receiverVpa">
+                <option *ngFor="let vpa of vpaOptions" [value]="vpa">{{ vpa }}</option>
+              </select>
+            </label>
+            <label>
+              Amount (₹)
+              <input type="number" min="1" [(ngModel)]="form.amount" />
+            </label>
+            <label>
+              PIN
+              <input type="password" maxlength="4" [(ngModel)]="form.pin" />
+            </label>
+            <label>
+              Start device
+              <select [(ngModel)]="form.startDevice">
+                <option *ngFor="let device of deviceOptions" [value]="device">{{ device }}</option>
+              </select>
+            </label>
+            <label>
+              TTL (hops)
+              <input type="number" min="1" max="10" [(ngModel)]="form.ttl" />
+            </label>
+          </div>
+          <button class="primary" (click)="sendDemoPayment()" [disabled]="loading">
+            Inject into mesh
+          </button>
+        </div>
+      </li>
+
+      <li [class.active]="currentStep === 2" [class.done]="currentStep > 2">
+        <span class="step-badge">2</span>
+        <div class="step-body">
+          <strong>Run gossip rounds</strong>
+          <p>Packets spread device-to-device. Run this twice to fill the mesh.</p>
+          <button class="secondary" (click)="runMeshGossip()" [disabled]="loading">
+            Run gossip round
+          </button>
+        </div>
+      </li>
+
+      <li [class.active]="currentStep === 3" [class.done]="currentStep > 3">
+        <span class="step-badge">3</span>
+        <div class="step-body">
+          <strong>Bridge uploads to backend</strong>
+          <p>Simulates a phone walking outside and getting 4G. Exercises idempotency.</p>
+          <button class="secondary" (click)="flushMesh()" [disabled]="loading">
+            Bridges upload to backend
+          </button>
+        </div>
+      </li>
+
+      <li [class.active]="currentStep === 4">
+        <span class="step-badge">4</span>
+        <div class="step-body">
+          <strong>Review settlement</strong>
+          <p>Check balances and the transaction ledger below, then reset to try again.</p>
+          <button class="danger" (click)="resetMesh()" [disabled]="loading">
+            Reset mesh &amp; cache
+          </button>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="content-grid">
+    <article class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Mesh topology</p>
+          <h3>Virtual devices</h3>
+        </div>
+        <span class="pill">{{ bridgeCount }} bridge node(s)</span>
+      </div>
+
+      <div class="mesh-list" *ngIf="meshState?.devices?.length; else emptyMesh">
+        <div
+          class="mesh-item"
+          *ngFor="let device of meshState?.devices"
+          [class.bridge]="device.hasInternet"
+        >
+          <div>
+            <strong>{{ device.deviceId }}</strong>
+            <p>{{ device.hasInternet ? 'Bridge — has 4G' : 'Offline relay' }}</p>
+            <div class="packet-tags" *ngIf="device.packetIds.length">
+              <span class="packet-tag" *ngFor="let id of device.packetIds">{{ id }}</span>
+            </div>
+          </div>
+          <span class="pill">{{ device.packetCount }} packet(s)</span>
+        </div>
+      </div>
+      <ng-template #emptyMesh>
+        <p class="empty-state">No packets in the mesh yet. Start with step 1.</p>
+      </ng-template>
+    </article>
+
+    <article class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Activity</p>
+          <h3>Live event log</h3>
+        </div>
+      </div>
+      <div class="log-panel" *ngIf="activityLog.length; else emptyLog">
+        <div class="log-line" *ngFor="let entry of activityLog" [class]="entry.type">
+          <span class="log-time">{{ entry.time }}</span>
+          <span>{{ entry.message }}</span>
+        </div>
+      </div>
+      <ng-template #emptyLog>
+        <p class="empty-state">Actions will appear here as you run the demo.</p>
+      </ng-template>
+    </article>
+  </section>
+
+  <section class="content-grid lower-grid">
+    <article class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Wallets</p>
+          <h3>Account balances</h3>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Holder</th><th>VPA</th><th>Bank</th><th>Wallet</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let account of accounts">
+              <td>{{ account.holderName }}</td>
+              <td><code>{{ account.vpa }}</code></td>
+              <td class="balance">₹{{ formatBalance(account.bankBalance) }}</td>
+              <td class="balance">₹{{ formatBalance(account.walletBalance) }}</td>
+            </tr>
+            <tr *ngIf="!accounts.length">
+              <td colspan="4" class="empty-state">No accounts loaded.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Ledger</p>
+          <h3>Recent transactions</h3>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>From</th><th>To</th><th>Amount</th><th>Mode</th><th>Status</th><th>Bridge</th><th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tx of transactions">
+              <td><code>{{ tx.senderVpa }}</code></td>
+              <td><code>{{ tx.receiverVpa }}</code></td>
+              <td class="balance">₹{{ formatBalance(tx.amount) }}</td>
+              <td><span class="chip">{{ tx.paymentMode }}</span></td>
+              <td><span class="chip" [ngClass]="statusClass(tx.status)">{{ tx.status }}</span></td>
+              <td>{{ tx.bridgeNodeId }}</td>
+              <td class="muted">{{ formatTime(tx.settledAt) }}</td>
+            </tr>
+            <tr *ngIf="!transactions.length">
+              <td colspan="7" class="empty-state">No transactions yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</div>
