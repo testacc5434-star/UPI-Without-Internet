@@ -1,11 +1,10 @@
 services:
   - type: web
     name: payplus-backend
-    runtime: java
+    runtime: docker
     rootDir: dashboard/backend
-    # Admin UI static files are committed under src/main/resources/static/
-    buildCommand: ./mvnw -DskipTests clean package
-    startCommand: java -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/*.jar
+    dockerfilePath: ./Dockerfile
+    startCommand: ""
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
