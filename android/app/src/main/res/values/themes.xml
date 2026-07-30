@@ -7,4 +7,12 @@
         <item name="android:statusBarColor">@color/payplus_primary_dark</item>
         <item name="android:windowBackground">@color/payplus_background</item>
     </style>
+
+    <style name="Theme.Payplus.WithActionBar" parent="Theme.Material3.Light">
+        <item name="colorPrimary">@color/payplus_primary</item>
+        <item name="colorPrimaryDark">@color/payplus_primary_dark</item>
+        <item name="colorAccent">@color/payplus_accent</item>
+        <item name="android:statusBarColor">@color/payplus_primary_dark</item>
+        <item name="android:windowBackground">@color/payplus_background</item>
+    </style>
 </resources>

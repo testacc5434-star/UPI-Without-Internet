@@ -31,11 +31,25 @@
         <activity
             android:name=".ui.LoadWalletActivity"
             android:exported="false"
+            android:theme="@style/Theme.Payplus.WithActionBar"
             android:parentActivityName=".ui.HomeActivity" />
 
         <activity
             android:name=".ui.SendPaymentActivity"
             android:exported="false"
+            android:theme="@style/Theme.Payplus.WithActionBar"
+            android:parentActivityName=".ui.HomeActivity" />
+
+        <activity
+            android:name=".ui.MeshPayActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Payplus.WithActionBar"
+            android:parentActivityName=".ui.HomeActivity" />
+
+        <activity
+            android:name=".ui.MeshHubActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Payplus.WithActionBar"
             android:parentActivityName=".ui.HomeActivity" />
 
     </application>

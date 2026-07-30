@@ -1,5 +1,6 @@
 package com.payplus.app.data.local;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -8,6 +9,7 @@ import java.math.BigDecimal;
 @Entity(tableName = "wallet_cache")
 public class WalletCacheEntity {
 
+    @NonNull
     @PrimaryKey
     public String vpa;
 

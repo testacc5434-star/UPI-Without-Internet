@@ -3,7 +3,8 @@ services:
     name: payplus-backend
     runtime: java
     rootDir: dashboard/backend
-    buildCommand: cd ../frontend && npm install && npm run build && cd ../backend && ./mvnw -DskipTests clean package
+    # Admin UI static files are committed under src/main/resources/static/
+    buildCommand: ./mvnw -DskipTests clean package
     startCommand: java -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/*.jar
     envVars:
       - key: SPRING_PROFILES_ACTIVE

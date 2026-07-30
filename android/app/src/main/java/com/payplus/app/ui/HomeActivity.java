@@ -54,6 +54,12 @@ public class HomeActivity extends AppCompatActivity {
         binding.sendPaymentButton.setOnClickListener(v ->
                 startActivity(new Intent(this, SendPaymentActivity.class)));
 
+        binding.meshPayButton.setOnClickListener(v ->
+                startActivity(new Intent(this, MeshPayActivity.class)));
+
+        binding.meshHubButton.setOnClickListener(v ->
+                startActivity(new Intent(this, MeshHubActivity.class)));
+
         binding.logoutButton.setOnClickListener(v -> {
             session.clear();
             startActivity(new Intent(this, LoginActivity.class));
@@ -120,11 +126,11 @@ public class HomeActivity extends AppCompatActivity {
 
         binding.sendPaymentButton.setEnabled(true);
         if ("RED".equals(data.status)) {
-            binding.meshHintText.setText("Mesh offline — use wallet payment");
+            binding.meshHintText.setText("Mesh offline — use Mesh pay + hub, or wallet payment");
         } else if ("GREEN".equals(data.status)) {
-            binding.meshHintText.setText("Mesh available — bank or wallet payment");
+            binding.meshHintText.setText("Mesh available — try Mesh pay, gossip, then bridge upload");
         } else {
-            binding.meshHintText.setText("Weak mesh — prefer wallet payment");
+            binding.meshHintText.setText("Weak mesh — Mesh pay works offline; bridge when online");
         }
     }
 

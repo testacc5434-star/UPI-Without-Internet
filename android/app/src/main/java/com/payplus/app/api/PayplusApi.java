@@ -2,8 +2,11 @@ package com.payplus.app.api;
 
 import com.payplus.app.api.model.Account;
 import com.payplus.app.api.model.AuthResponse;
+import com.payplus.app.api.model.IngestResult;
 import com.payplus.app.api.model.LoginRequest;
 import com.payplus.app.api.model.MeshAvailabilityResponse;
+import com.payplus.app.api.model.MeshPacket;
+import com.payplus.app.api.model.ServerKeyResponse;
 import com.payplus.app.api.model.Transaction;
 import com.payplus.app.api.model.WalletLoadRequest;
 import com.payplus.app.api.model.WalletPayRequest;
@@ -43,4 +46,13 @@ public interface PayplusApi {
 
     @GET("api/auth/me")
     Call<Object> me(@Header("Authorization") String bearerToken);
+
+    @GET("api/server-key")
+    Call<ServerKeyResponse> getServerKey();
+
+    @POST("api/bridge/ingest")
+    Call<IngestResult> bridgeIngest(
+            @Body MeshPacket packet,
+            @Header("X-Bridge-Node-Id") String bridgeNodeId,
+            @Header("X-Hop-Count") int hopCount);
 }
